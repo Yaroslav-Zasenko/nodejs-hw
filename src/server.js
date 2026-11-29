@@ -1,8 +1,10 @@
 import express from "express";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 import "dotenv/config";
 import { connectMongoDB } from "./db/connectMongoDB.js";
 import { logger } from "./middleware/logger.js";
+import authRouter from "./routes/authRoutes.js";
 import notesRouter from "./routes/notesRoutes.js";
 import { notFoundHandler } from "./middleware/notFoundHandler.js";
 import { errorHandler } from "./middleware/errorHandler.js";
@@ -12,11 +14,18 @@ import { errors } from "celebrate";
 const app = express();
 
 // Підключаємо базові middleware
-app.use(cors());
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || true,
+    credentials: true,
+  })
+);
+app.use(cookieParser());
 app.use(express.json());
 app.use(logger);
 
-// Підключаємо наші роути для нотаток
+// Підключаємо маршрути автентифікації та нотаток
+app.use(authRouter);
 app.use(notesRouter);
 
 // Тестовий маршрут для імітації помилки сервера

@@ -1,20 +1,23 @@
 import { Router } from "express";
 import { celebrate } from "celebrate";
-import { 
-  getAllNotesSchema, 
-  noteIdSchema, 
-  createNoteSchema, 
-  updateNoteSchema 
+import { authenticate } from "../middleware/authenticate.js";
+import {
+  getAllNotesSchema,
+  noteIdSchema,
+  createNoteSchema,
+  updateNoteSchema,
 } from "../validations/notesValidation.js";
-import { 
-  getAllNotes, 
-  createNote, 
+import {
+  getAllNotes,
+  createNote,
   getNoteById,
   deleteNote,
-  updateNote
+  updateNote,
 } from "../controllers/notesController.js";
 
 const router = Router();
+
+router.use("/notes", authenticate);
 
 // Маршрут для отримання всіх нотаток (з валідацією query-параметрів)
 router.get("/notes", celebrate(getAllNotesSchema), getAllNotes);
