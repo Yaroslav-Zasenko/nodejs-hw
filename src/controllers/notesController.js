@@ -81,7 +81,7 @@ export const updateNote = async (req, res, next) => {
       { _id: noteId, userId: req.user._id },
       req.body,
       {
-        new: true,
+        returnDocument: 'after',
         runValidators: true,
       }
     );
