@@ -6,6 +6,7 @@ import { connectMongoDB } from "./db/connectMongoDB.js";
 import { logger } from "./middleware/logger.js";
 import authRouter from "./routes/authRoutes.js";
 import notesRouter from "./routes/notesRoutes.js";
+import userRouter from "./routes/userRoutes.js";
 import { notFoundHandler } from "./middleware/notFoundHandler.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { errors } from "celebrate";
@@ -18,15 +19,16 @@ app.use(
   cors({
     origin: process.env.CLIENT_URL || true,
     credentials: true,
-  })
+  }),
 );
 app.use(cookieParser());
 app.use(express.json());
 app.use(logger);
 
-// Підключаємо маршрути автентифікації та нотаток
+// Підключаємо маршрути автентифікації, нотаток та користувача
 app.use(authRouter);
 app.use(notesRouter);
+app.use(userRouter);
 
 // Тестовий маршрут для імітації помилки сервера
 app.get("/test-error", () => {
